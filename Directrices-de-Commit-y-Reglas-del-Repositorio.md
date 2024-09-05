@@ -1,5 +1,5 @@
 ## Ramas
-1. Cada desarrollador tiene su propia rama para trabajar en sus cambios.
+1. Cada desarrollador tiene su propia rama _alpha_ para trabajar en sus cambios.
 2. Los Pull Requests deben englobar varias funcionalidades o correcciones. Intentar no hacer Pull Requests si los cambios son menores.
 3. La rama "beta" es la rama de pruebas. Solo se pueden hacer Pull Requests a esta rama.
 4. La rama "main" es la rama de producción. Solo se pueden hacer Pull Requests desde "beta" una vez las funcionalidades hayan sido testeadas y pulidas.
