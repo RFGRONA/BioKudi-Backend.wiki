@@ -5,19 +5,22 @@
 4. La rama "master" es la rama de producción. Solo se pueden hacer Pull Requests desde "beta" una vez las funcionalidades hayan sido testeadas y pulidas.
 
 ## Convención de Commit
-Todos los commits y Pull Requests deben seguir la siguiente convención de prefijos seguida de una breve descripción:
+Todos los commits y Pull Requests deben seguir la siguiente convención de prefijos seguida de una breve descripción, estos deben de hacerse en inglés:
 
-- **MC:** Cambios Menores
-- **FX:** Correcciones
+- **CF:** Configuración de archivos
 - **BD:** Referente a la base de datos
 - **VW:** Referente a las vistas
-- **CF:** Configuración de archivos
-- **RF:** Referente a funcionalidades
+- **ST:** Estilos
+- **RF:** Refactorizar función
+- **HU:** Referente a funcionalidades
+- **DP:** Dependencias
+- **MN:** Cambios Menores
+- **FX:** Correcciones
 
-Idealmente, se debe proporcionar una descripción más detallada en el commit de lo que se hizo.  
+Idealmente, se debe proporcionar una descripción más detallada en español sobre lo que se hizo.  
 
 _Ejemplo_:   
-`MC, Mejoras en GUI`  
+`MC, GUI improvements`  
 `Se realizó mejoras en el rendimiento de la interfaz gráfica. Se modificaron los archivos de estilos (css) aplicando un diseño responsive.`  
 
 ## Buenas Prácticas
