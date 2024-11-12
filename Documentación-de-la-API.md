@@ -9,7 +9,7 @@
 - **429** - Demasiadas Solicitudes
 - **500** - Error Interno del Servidor
 
-## Endpoints de Actividad
+## Endpoints de Actividad (Activity)
 
 ### Obtener Todas las Actividades
 - **Endpoint:** `GET /Activity`
@@ -56,7 +56,7 @@
 - **Autenticación:** Requerida
 - **Parámetros:** `id` (parámetro de ruta)
 
-## Endpoints de Autenticación
+## Endpoints de Autenticación (Auth)
 
 ### Registro
 - **Endpoint:** `POST /Auth/register`
@@ -184,7 +184,7 @@
 
 ### Encriptar Contraseña
 - **Endpoint:** `POST /Auth/encrypt-password`
-- **Descripción:** Encripta una contraseña
+- **Descripción:** Encripta una contraseña unicamente desde el backend
 - **Cuerpo de la Solicitud:**
   ```json
   {
@@ -192,7 +192,7 @@
   }
   ```
 
-## Endpoints de Ciudad
+## Endpoints de Ciudad (City)
 
 ### Obtener Todas las Ciudades
 - **Endpoint:** `GET /City`
@@ -240,7 +240,7 @@
 - **Autenticación:** Requerida
 - **Parámetros:** `id` (parámetro de ruta)
 
-## Endpoints de Departamento
+## Endpoints de Departamento (Department)
 
 ### Obtener Todos los Departamentos
 - **Endpoint:** `GET /Department`
@@ -285,7 +285,7 @@
 - **Autenticación:** Requerida
 - **Parámetros:** `id` (parámetro de ruta)
 
-## Endpoints del Mapa
+## Endpoints del Mapa (Map)
 
 ### Obtener Puntos del Mapa
 - **Endpoint:** `GET /Map/Points`
@@ -326,7 +326,7 @@
   }
   ```
 
-## Endpoints de Lugar
+## Endpoints de Lugar (Place)
 
 ### Obtener Carrusel de Inicio
 - **Endpoint:** `GET /Place/GetStartCarrousel`
@@ -365,7 +365,7 @@
 - **PUT /Place/{id}** - Actualizar lugar
 - **DELETE /Place/{id}** - Eliminar lugar
 
-## Endpoints de Reseñas
+## Endpoints de Reseñas (Review)
 
 ### Obtener Todas las Reseñas
 - **Endpoint:** `GET /Review`
@@ -404,7 +404,7 @@
   }
   ```
 
-## Endpoint de Estado
+## Endpoint de Estado (Status)
 
 ### Obtener Estado
 - **Endpoint:** `GET /Status`
