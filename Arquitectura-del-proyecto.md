@@ -6,7 +6,9 @@ La **Onion Architecture** (Arquitectura en Cebolla) es un enfoque de diseño de 
 - **Capa de Aplicación**: Gestiona las operaciones que involucran reglas de negocio aplicadas a las entidades.
 - **Capa de Infraestructura**: Proporciona las implementaciones para el acceso a datos, integraciones externas y otros servicios.
 - **Capa de Interfaz de Usuario (UI)**: Maneja la interacción con el usuario o con otros sistemas.
+
 ![Esquema Onion Architecture](https://i.ibb.co/0VSv051/OIP.jpg)
+
 Este enfoque permite que la lógica de negocio esté protegida y sea independiente de detalles externos como frameworks o bases de datos.
 
 # Organización del proyecto
