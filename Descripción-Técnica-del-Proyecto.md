@@ -129,4 +129,4 @@ Este proyecto utilizando el framework .NET Core 8 y una base de datos en Postgre
   Necesario para la visualización de documentos PDF.
 
 - **Navegador web**
-  Los navegadores web en los que se realizaron pruebas mediante Swagger fueron: Google Chrome, Microsoft Edge, Mozilla Firefox y Opera, todos en sus últimas versiones a noviembre del 2024-
+  Los navegadores web en los que se realizaron pruebas mediante Swagger fueron: Google Chrome, Microsoft Edge, Mozilla Firefox y Opera, todos en sus últimas versiones a noviembre del 2024.
