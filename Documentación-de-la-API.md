@@ -1,7 +1,5 @@
 # Endpoints API
 
-## API de Biokudi
-
 ### `/Activity`
 
 #### `GET /Activity`
