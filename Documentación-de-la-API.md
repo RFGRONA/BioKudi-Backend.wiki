@@ -1,421 +1,1227 @@
 # Endpoints API
 
-## Códigos de Respuesta Comunes
+## API de Biokudi
 
-- **200** - OK
-- **400** - Solicitud Incorrecta
-- **401** - No Autorizado
-- **404** - No Encontrado
-- **429** - Demasiadas Solicitudes
-- **500** - Error Interno del Servidor
+### `/Activity`
 
-## Endpoints de Actividad (Activity)
+#### `GET /Activity`
+Obtiene una lista de actividades.
 
-### Obtener Todas las Actividades
-- **Endpoint:** `GET /Activity`
-- **Descripción:** Obtiene todas las actividades
-- **Autenticación:** Requerida
-- **Respuesta:** Lista de actividades con:
-  ```json
-  {
-    "idActivity": número,
-    "nameActivity": texto,
-    "urlIcon": texto
-  }
-  ```
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todas las actividades disponibles.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idActivity": 1,
+        "nameActivity": "Yoga",
+        "urlIcon": "http://example.com/yoga.png"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Crear Actividad
-- **Endpoint:** `POST /Activity`
-- **Descripción:** Crea una nueva actividad
-- **Autenticación:** Requerida
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "nameActivity": texto,
-    "urlIcon": texto
-  }
-  ```
+#### `POST /Activity`
+Crea una nueva actividad.
 
-### Obtener Actividad por ID
-- **Endpoint:** `GET /Activity/{id}`
-- **Descripción:** Obtiene una actividad específica
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
-- **Respuesta:** Detalles de la actividad con la misma estructura que Obtener Todas
+- **Método**: `POST`
+- **Descripción**: Crea una nueva actividad en el sistema.
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameActivity": "Meditación",
+      "urlIcon": "http://example.com/meditacion.png"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La actividad fue creada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Actualizar Actividad
-- **Endpoint:** `PUT /Activity/{id}`
-- **Descripción:** Actualiza una actividad existente
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
-- **Cuerpo de la Solicitud:** Igual que Crear Actividad
+#### `GET /Activity/{id}`
+Obtiene los detalles de una actividad específica.
 
-### Eliminar Actividad
-- **Endpoint:** `DELETE /Activity/{id}`
-- **Descripción:** Elimina una actividad
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idActivity": 1,
+      "nameActivity": "Yoga",
+      "urlIcon": "http://example.com/yoga.png"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-## Endpoints de Autenticación (Auth)
+#### `PUT /Activity/{id}`
+Actualiza una actividad específica.
 
-### Registro
-- **Endpoint:** `POST /Auth/register`
-- **Descripción:** Registra un nuevo usuario
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "email": texto,
-    "password": texto,
-    "nameUser": texto,
-    "captchaToken": texto
-  }
-  ```
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameActivity": "Yoga Avanzado",
+      "urlIcon": "http://example.com/yoga_avanzado.png"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La actividad fue actualizada correctamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Inicio de Sesión
-- **Endpoint:** `POST /Auth/login`
-- **Descripción:** Autentica un usuario
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "email": texto,
-    "password": texto,
-    "rememberMe": booleano,
-    "captchaToken": texto
-  }
-  ```
-- **Respuesta:**
-  ```json
-  {
-    "nameUser": texto,
-    "userId": número,
-    "email": texto,
-    "role": texto,
-    "profilePicture": texto
-  }
-  ```
+#### `DELETE /Activity/{id}`
+Elimina una actividad.
 
-### Verificar Sesión
-- **Endpoint:** `GET /Auth/check-session`
-- **Descripción:** Valida la sesión actual
-- **Autenticación:** Requerida
-- **Respuesta:** Igual que la respuesta de inicio de sesión
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): La actividad fue eliminada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Obtener Perfil
-- **Endpoint:** `GET /Auth/profile`
-- **Descripción:** Obtiene información del perfil del usuario
-- **Autenticación:** Requerida
-- **Respuesta:**
-  ```json
-  {
-    "userName": texto,
-    "email": texto,
-    "phoneNumber": texto,
-    "profilePicture": texto,
-    "emailNotification": booleano,
-    "emailPost": booleano
-  }
-  ```
+---
 
-### Actualizar Perfil
-- **Endpoint:** `PUT /Auth/update-profile`
-- **Descripción:** Actualiza el perfil del usuario
-- **Autenticación:** Requerida
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "nameUser": texto,
-    "telephone": texto,
-    "email": texto,
-    "stateId": número,
-    "accountDeleted": booleano,
-    "emailNotification": booleano,
-    "emailPost": booleano,
-    "picture": texto
-  }
-  ```
+### `/Auth`
 
-### Eliminar Perfil
-- **Endpoint:** `DELETE /Auth/delete-profile`
-- **Descripción:** Elimina el perfil del usuario
-- **Autenticación:** Requerida
+#### `POST /Auth/register`
+Registra un nuevo usuario.
 
-### Actualizar Contraseña
-- **Endpoint:** `POST /Auth/update-password`
-- **Descripción:** Actualiza la contraseña del usuario
-- **Autenticación:** Requerida
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "currentPassword": texto,
-    "newPassword": texto
-  }
-  ```
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "email": "user@example.com",
+      "password": "password123",
+      "nameUser": "Juan Pérez",
+      "captchaToken": "abc123"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): Registro exitoso.
+- **Códigos de error**: `400`, `404`, `429`, `500`
 
-### Solicitar Restablecimiento de Contraseña
-- **Endpoint:** `POST /Auth/request-reset-password`
-- **Descripción:** Solicita restablecer la contraseña
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "email": texto
-  }
-  ```
+#### `POST /Auth/login`
+Autentica a un usuario.
 
-### Verificar Restablecimiento de Contraseña
-- **Endpoint:** `POST /Auth/verify-reset-password`
-- **Descripción:** Verifica y completa el restablecimiento de contraseña
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "email": texto,
-    "newPassword": texto,
-    "token": texto
-  }
-  ```
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "email": "user@example.com",
+      "password": "password123",
+      "rememberMe": true,
+      "captchaToken": "abc123"
+    }
+    ```
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "nameUser": "Juan Pérez",
+      "userId": 1,
+      "email": "user@example.com",
+      "role": "admin",
+      "profilePicture": "http://example.com/profile.jpg"
+    }
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
 
-### Cerrar Sesión
-- **Endpoint:** `POST /Auth/logout`
-- **Descripción:** Cierra la sesión del usuario actual
-- **Autenticación:** Requerida
+#### `GET /Auth/check-session`
+Verifica la sesión del usuario autenticado.
 
-### Obtener Clave Pública
-- **Endpoint:** `GET /Auth/public-key`
-- **Descripción:** Obtiene la clave pública para encriptación
+- **Método**: `GET`
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "nameUser": "Juan Pérez",
+      "userId": 1,
+      "email": "user@example.com",
+      "role": "admin",
+      "profilePicture": "http://example.com/profile.jpg"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Encriptar Contraseña
-- **Endpoint:** `POST /Auth/encrypt-password`
-- **Descripción:** Encripta una contraseña unicamente desde el backend
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "password": texto
-  }
-  ```
+#### `GET /Auth/profile`
+Obtiene el perfil del usuario autenticado.
 
-## Endpoints de Ciudad (City)
+- **Método**: `GET`
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "userName": "Juan Pérez",
+      "email": "user@example.com",
+      "phoneNumber": "1234567890",
+      "profilePicture": "http://example.com/profile.jpg",
+      "emailNotification": true,
+      "emailPost": false
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Obtener Todas las Ciudades
-- **Endpoint:** `GET /City`
-- **Descripción:** Obtiene todas las ciudades
-- **Autenticación:** Requerida
-- **Respuesta:** Lista de ciudades con:
-  ```json
-  {
-    "idCity": número,
-    "nameCity": texto,
-    "idDepartment": número,
-    "departmentCity": texto
-  }
-  ```
+#### `PUT /Auth/update-profile`
+Actualiza el perfil del usuario autenticado.
 
-### Crear Ciudad
-- **Endpoint:** `POST /City`
-- **Descripción:** Crea una nueva ciudad
-- **Autenticación:** Requerida
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "nameCity": texto,
-    "idDepartment": número
-  }
-  ```
+- **Método**: `PUT`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameUser": "Juan Pérez",
+      "telephone": "1234567890",
+      "email": "user@example.com",
+      "stateId": 1,
+      "accountDeleted": false,
+      "emailNotification": true,
+      "emailPost": true,
+      "picture": "http://example.com/profile_updated.jpg"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): Perfil actualizado.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Obtener Ciudad por ID
-- **Endpoint:** `GET /City/{id}`
-- **Descripción:** Obtiene una ciudad específica
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
-- **Respuesta:** Detalles de la ciudad con la misma estructura que Obtener Todas
+#### `DELETE /Auth/delete-profile`
+Elimina el perfil del usuario autenticado.
 
-### Actualizar Ciudad
-- **Endpoint:** `PUT /City/{id}`
-- **Descripción:** Actualiza una ciudad existente
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
-- **Cuerpo de la Solicitud:** Igual que Crear Ciudad
+- **Método**: `DELETE`
+- **Respuesta Exitosa** (`200`): Perfil eliminado.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Eliminar Ciudad
-- **Endpoint:** `DELETE /City/{id}`
-- **Descripción:** Elimina una ciudad
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
+#### `POST /Auth/update-password`
+Actualiza la contraseña del usuario.
 
-## Endpoints de Departamento (Department)
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "currentPassword": "old_password",
+      "newPassword": "new_password"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): Contraseña actualizada.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Obtener Todos los Departamentos
-- **Endpoint:** `GET /Department`
-- **Descripción:** Obtiene todos los departamentos
-- **Autenticación:** Requerida
-- **Respuesta:** Lista de departamentos con:
-  ```json
-  {
-    "idDepartment": número,
-    "nameDepartment": texto
-  }
-  ```
+#### `POST /Auth/request-reset-password`
+Solicita un enlace para restablecer la contraseña.
 
-### Crear Departamento
-- **Endpoint:** `POST /Department`
-- **Descripción:** Crea un nuevo departamento
-- **Autenticación:** Requerida
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "nameDepartment": texto
-  }
-  ```
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "email": "user@example.com"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): Solicitud de restablecimiento enviada.
+- **Códigos de error**: `400`, `404`, `429`, `500`
 
-### Obtener Departamento por ID
-- **Endpoint:** `GET /Department/{id}`
-- **Descripción:** Obtiene un departamento específico
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
-- **Respuesta:** Detalles del departamento con la misma estructura que Obtener Todos
+#### `POST /Auth/verify-reset-password`
+Verifica y restablece la contraseña.
 
-### Actualizar Departamento
-- **Endpoint:** `PUT /Department/{id}`
-- **Descripción:** Actualiza un departamento existente
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
-- **Cuerpo de la Solicitud:** Igual que Crear Departamento
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "email": "user@example.com",
+      "newPassword": "new_password",
+      "token": "reset_token"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): Contraseña restablecida.
+- **Códigos de error**: `400`, `404`, `429`, `500`
 
-### Eliminar Departamento
-- **Endpoint:** `DELETE /Department/{id}`
-- **Descripción:** Elimina un departamento
-- **Autenticación:** Requerida
-- **Parámetros:** `id` (parámetro de ruta)
+#### `POST /Auth/logout`
+Cierra la sesión del usuario autenticado.
 
-## Endpoints del Mapa (Map)
+- **Método**: `POST`
+- **Respuesta Exitosa** (`200`): Sesión cerrada.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Obtener Puntos del Mapa
-- **Endpoint:** `GET /Map/Points`
-- **Descripción:** Obtiene todos los puntos del mapa
-- **Respuesta:** Lista de puntos con:
-  ```json
-  {
-    "idPlace": número,
-    "namePlace": texto,
-    "description": texto,
-    "address": texto,
-    "link": texto,
-    "latitude": número,
-    "longitude": número,
-    "rating": número
-  }
-  ```
+Aquí está la documentación para los siguientes endpoints:
 
-### Obtener Detalles de Lugar
-- **Endpoint:** `GET /Map/Place/{id}`
-- **Descripción:** Obtiene información detallada sobre un lugar
-- **Parámetros:** `id` (parámetro de ruta)
-- **Respuesta:** Información detallada del lugar incluyendo ubicación, reseñas, imágenes y actividades
+---
 
-### Obtener Reseñas de Lugar
-- **Endpoint:** `GET /Map/Reviews/{id}`
-- **Descripción:** Obtiene reseñas de un lugar específico
-- **Parámetros:** `id` (parámetro de ruta)
-- **Respuesta:** Lista de reseñas con:
-  ```json
-  {
-    "idReview": número,
-    "rate": número,
-    "comment": texto,
-    "dateCreated": texto,
-    "dateModified": texto,
-    "personName": texto
-  }
-  ```
+### `/City`
 
-## Endpoints de Lugar (Place)
+#### `GET /City`
+Obtiene una lista de ciudades.
 
-### Obtener Carrusel de Inicio
-- **Endpoint:** `GET /Place/GetStartCarrousel`
-- **Descripción:** Obtiene elementos del carrusel
-- **Respuesta:** Lista de elementos con:
-  ```json
-  {
-    "name": texto,
-    "rating": número,
-    "url": texto
-  }
-  ```
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todas las ciudades disponibles.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idCity": 1,
+        "nameCity": "Ciudad Ejemplo",
+        "idDepartment": 2,
+        "departmentCity": "Departamento Ejemplo"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Obtener Lista de Actividades
-- **Endpoint:** `GET /Place/GetListActivities`
-- **Descripción:** Obtiene lugares con actividades
+#### `POST /City`
+Crea una nueva ciudad.
 
-### Buscar Lugares
-- **Endpoint:** `POST /Place/Search`
-- **Descripción:** Busca lugares
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "search": texto
-  }
-  ```
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameCity": "Ciudad Nueva",
+      "idDepartment": 2
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La ciudad fue creada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Obtener Lugar Aleatorio
-- **Endpoint:** `GET /Place/Random`
-- **Descripción:** Obtiene un lugar aleatorio
+#### `GET /City/{id}`
+Obtiene los detalles de una ciudad específica.
 
-### Operaciones CRUD
-- **GET /Place** - Listar todos los lugares
-- **POST /Place** - Crear nuevo lugar
-- **GET /Place/{id}** - Obtener lugar específico
-- **PUT /Place/{id}** - Actualizar lugar
-- **DELETE /Place/{id}** - Eliminar lugar
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idCity": 1,
+      "nameCity": "Ciudad Ejemplo",
+      "idDepartment": 2,
+      "departmentCity": "Departamento Ejemplo"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-## Endpoints de Reseñas (Review)
+#### `PUT /City/{id}`
+Actualiza una ciudad específica.
 
-### Obtener Todas las Reseñas
-- **Endpoint:** `GET /Review`
-- **Descripción:** Obtiene todas las reseñas
-- **Autenticación:** Requerida
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameCity": "Ciudad Actualizada",
+      "idDepartment": 3
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La ciudad fue actualizada correctamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Crear Reseña
-- **Endpoint:** `POST /Review`
-- **Descripción:** Crea una nueva reseña
-- **Autenticación:** Requerida
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "rate": número,
-    "comment": texto,
-    "personId": número,
-    "placeId": número
-  }
-  ```
+#### `DELETE /City/{id}`
+Elimina una ciudad.
 
-### Operaciones CRUD
-- **GET /Review/{id}** - Obtener reseña específica
-- **PUT /Review/{id}** - Actualizar reseña
-- **DELETE /Review/{id}** - Eliminar reseña
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): La ciudad fue eliminada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
 
-### Eliminar Reseña por Administrador
-- **Endpoint:** `DELETE /ReviewByAdmin/{id}`
-- **Descripción:** Permite al administrador eliminar una reseña con motivo
-- **Autenticación:** Requerida (Admin)
-- **Cuerpo de la Solicitud:**
-  ```json
-  {
-    "comment": texto,
-    "reason": texto,
-    "personEmail": texto
-  }
-  ```
+---
 
-## Endpoint de Estado (Status)
+### `/Department`
 
-### Obtener Estado
-- **Endpoint:** `GET /Status`
-- **Descripción:** Obtiene el estado de la API
-- **Respuesta:**
-  ```json
-  {
-    "status": texto,
-    "version": texto,
-    "uptime": texto,
-    "databaseConnection": booleano,
-    "timestamp": texto
-  }
-  ```
+#### `GET /Department`
+Obtiene una lista de departamentos.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todos los departamentos.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idDepartment": 1,
+        "nameDepartment": "Departamento Ejemplo"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `POST /Department`
+Crea un nuevo departamento.
+
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameDepartment": "Nuevo Departamento"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El departamento fue creado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Department/{id}`
+Obtiene los detalles de un departamento específico.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idDepartment": 1,
+      "nameDepartment": "Departamento Ejemplo"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /Department/{id}`
+Actualiza un departamento específico.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameDepartment": "Departamento Actualizado"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El departamento fue actualizado correctamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Department/{id}`
+Elimina un departamento.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): El departamento fue eliminado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/Map`
+
+#### `GET /Map/Points`
+Obtiene una lista de puntos de interés en el mapa.
+
+- **Método**: `GET`
+- **Descripción**: Recupera todos los puntos de interés disponibles en el mapa.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idPlace": 1,
+        "namePlace": "Lugar Ejemplo",
+        "description": "Descripción del lugar",
+        "address": "Dirección del lugar",
+        "link": "http://example.com",
+        "latitude": 40.7128,
+        "longitude": -74.0060,
+        "rating": 4.5
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
+
+#### `GET /Map/Place/{id}`
+Obtiene los detalles de un lugar específico en el mapa.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de un lugar identificado por su `id`.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idPlace": 1,
+      "namePlace": "Lugar Ejemplo",
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "address": "Dirección del lugar",
+      "description": "Descripción detallada",
+      "link": "http://example.com",
+      "dateCreated": "2023-01-01T00:00:00Z",
+      "dateModified": "2023-02-01T00:00:00Z",
+      "cityName": "Ciudad Ejemplo",
+      "stateName": "Estado Ejemplo",
+      "activities": [
+        {
+          "idActivity": 1,
+          "nameActivity": "Actividad Ejemplo",
+          "urlIcon": "http://example.com/icon.png"
+        }
+      ]
+    }
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
+
+#### `GET /Map/Reviews/{id}`
+Obtiene las reseñas de un lugar específico en el mapa.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Recupera todas las reseñas asociadas a un lugar específico.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idReview": 1,
+        "rate": 4.5,
+        "comment": "Gran lugar para visitar",
+        "dateCreated": "2023-01-01T00:00:00Z",
+        "personName": "Juan Pérez"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
+
+---
+
+### `/Person`
+
+#### `GET /Person`
+Obtiene una lista de personas.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todas las personas registradas.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idUser": 1,
+        "userName": "Juan Pérez",
+        "email": "juan@example.com",
+        "roleName": "Usuario",
+        "stateName": "Activo"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Person/{id}`
+Obtiene los detalles de una persona específica.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de una persona específica por su `id`.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idUser": 1,
+      "userName": "Juan Pérez",
+      "email": "juan@example.com",
+      "roleName": "Usuario",
+      "stateName": "Activo"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /Person/{id}`
+Actualiza los detalles de una persona específica.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "roleId": 2
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La persona fue actualizada exitosamente.
+- **Códigos de error**
+
+: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Person/{id}`
+Elimina una persona específica.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): La persona fue eliminada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/Picture`
+
+#### `GET /Picture`
+Obtiene una lista de imágenes.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todas las imágenes disponibles.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idPicture": 1,
+        "name": "Foto de ejemplo",
+        "url": "http://example.com/foto.jpg",
+        "typeName": "imagen"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Picture/{id}`
+Elimina una imagen específica.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Elimina una imagen identificada por su `id`.
+- **Respuesta Exitosa** (`200`): La imagen fue eliminada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/Place`
+
+#### `GET /Place`
+Obtiene una lista de lugares.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todos los lugares disponibles.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idPlace": 1,
+        "namePlace": "Lugar Ejemplo",
+        "cityName": "Ciudad Ejemplo",
+        "stateName": "Estado Ejemplo",
+        "link": "http://example.com"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `POST /Place`
+Crea un nuevo lugar.
+
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "namePlace": "Nuevo Lugar",
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "address": "Dirección del lugar",
+      "description": "Descripción del lugar",
+      "link": "http://example.com",
+      "cityId": 1,
+      "stateId": 2,
+      "picture": "http://example.com/foto.jpg",
+      "activities": [{"idActivity": 1}]
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El lugar fue creado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Place/{id}`
+Obtiene los detalles de un lugar específico.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de un lugar específico por su `id`.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idPlace": 1,
+      "namePlace": "Lugar Ejemplo",
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "address": "Dirección del lugar",
+      "description": "Descripción detallada",
+      "link": "http://example.com",
+      "cityId": 1,
+      "stateId": 2,
+      "activities": [
+        {
+          "idActivity": 1,
+          "nameActivity": "Actividad Ejemplo"
+        }
+      ]
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /Place/{id}`
+Actualiza un lugar específico.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "namePlace": "Lugar Actualizado",
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "address": "Nueva dirección",
+      "description": "Nueva descripción",
+      "link": "http://example.com/nuevo_link",
+      "cityId": 3,
+      "stateId": 4,
+      "activities": [{"idActivity": 2}]
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El lugar fue actualizado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Place/{id}`
+Elimina un lugar específico.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): El lugar fue eliminado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+
+#### `GET /Place/Random`
+Obtiene un lugar aleatorio.
+
+- **Método**: `GET`
+- **Descripción**: Recupera un lugar aleatorio de la base de datos.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idPlace": 1,
+      "namePlace": "Lugar Aleatorio",
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "address": "Dirección del lugar",
+      "description": "Descripción del lugar aleatorio",
+      "link": "http://example.com",
+      "cityName": "Ciudad Ejemplo",
+      "stateName": "Estado Ejemplo",
+      "activities": [
+        {
+          "idActivity": 1,
+          "nameActivity": "Actividad Ejemplo",
+          "urlIcon": "http://example.com/icon.png"
+        }
+      ]
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Place/GetStartCarrousel`
+Obtiene una lista de lugares para el carrusel de inicio.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de lugares destacados para mostrar en un carrusel en la página de inicio.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "name": "Lugar Destacado",
+        "rating": 4.8,
+        "url": "http://example.com/destacado.jpg"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
+
+#### `GET /Place/GetListActivities`
+Obtiene una lista de actividades de lugares.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de actividades asociadas a lugares.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idPlace": 1,
+        "namePlace": "Lugar con Actividades",
+        "cityName": "Ciudad Ejemplo",
+        "rating": 4.5,
+        "description": "Descripción del lugar",
+        "image": "http://example.com/lugar.jpg",
+        "activities": [
+          {
+            "idActivity": 1,
+            "nameActivity": "Actividad Ejemplo",
+            "urlIcon": "http://example.com/icon.png"
+          }
+        ]
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
+
+#### `POST /Place/Search`
+Busca lugares en la base de datos.
+
+- **Método**: `POST`
+- **Descripción**: Permite realizar una búsqueda de lugares en función de ciertos criterios.
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "search": "palabra clave de búsqueda"
+    }
+    ```
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idPlace": 1,
+        "namePlace": "Lugar Encontrado",
+        "cityName": "Ciudad Ejemplo",
+        "rating": 4.7,
+        "description": "Descripción del lugar encontrado",
+        "image": "http://example.com/encontrado.jpg",
+        "activities": [
+          {
+            "idActivity": 2,
+            "nameActivity": "Actividad Relacionada"
+          }
+        ]
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
+
+
+---
+
+### `/Review`
+
+#### `GET /Review`
+Obtiene una lista de reseñas.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todas las reseñas disponibles.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idReview": 1,
+        "rate": 4.5,
+        "comment": "Excelente lugar",
+        "dateCreated": "2023-01-01T00:00:00Z",
+        "personName": "Juan Pérez"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `POST /Review`
+Crea una nueva reseña.
+
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "rate": 5,
+      "comment": "Un lugar fantástico",
+      "personId": 1,
+      "placeId": 2
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La reseña fue creada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Review/{id}`
+Obtiene los detalles de una reseña específica.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de una reseña específica por su `id`.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idReview": 1,
+      "rate": 5,
+      "comment": "Un lugar fantástico",
+      "dateCreated": "2023-01-01T00:00:00Z",
+      "personName": "Juan Pérez"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /Review/{id}`
+Actualiza una reseña específica.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "rate": 4,
+      "comment": "Muy buen lugar, pero algo costoso"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La reseña fue actualizada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Review/{id}`
+Elimina una reseña específica.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): La reseña fue eliminada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /ReviewByAdmin/{id}`
+Elimina una reseña específica como administrador.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Permite a un administrador eliminar una reseña específica, proporcionando razones y comentarios.
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "comment": "Comentario de la reseña eliminada",
+      "reason": "Razón de la eliminación",
+      "personEmail": "user@example.com"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): La reseña fue eliminada exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/Role`
+
+#### `GET /Role`
+Obtiene una lista de roles.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todos los roles disponibles.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idRole": 1,
+        "nameRole": "Administrador"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `POST /Role`
+Crea un nuevo rol.
+
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameRole": "Moderador"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El rol fue creado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Role/{id}`
+Obtiene los detalles de un rol específico.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de un rol específico por su `id`.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idRole": 1,
+      "nameRole": "Administrador"
+    }
+    ```
+- **Códigos de error**: `400`, `401
+
+`, `404`, `429`, `500`
+
+#### `PUT /Role/{id}`
+Actualiza un rol específico.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameRole": "Usuario"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El rol fue actualizado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Role/{id}`
+Elimina un rol específico.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): El rol fue eliminado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/State`
+
+#### `GET /State`
+Obtiene una lista de estados.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todos los estados.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idState": 1,
+        "nameState": "Estado Ejemplo",
+        "tableRelation": "relación_tabla"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `POST /State`
+Crea un nuevo estado.
+
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameState": "Nuevo Estado",
+      "tableRelation": "relación_tabla"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El estado fue creado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /State/{id}`
+Obtiene los detalles de un estado específico.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de un estado específico por su `id`.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idState": 1,
+      "nameState": "Estado Ejemplo",
+      "tableRelation": "relación_tabla"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /State/{id}`
+Actualiza un estado específico.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameState": "Estado Actualizado",
+      "tableRelation": "nueva_relación_tabla"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El estado fue actualizado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /State/{id}`
+Elimina un estado específico.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): El estado fue eliminado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/Status`
+
+#### `GET /Status`
+Obtiene el estado general del sistema.
+
+- **Método**: `GET`
+- **Descripción**: Recupera el estado del sistema, incluyendo la conexión a la base de datos y el tiempo de actividad.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "status": "OK",
+      "version": "v1.0",
+      "uptime": "48 horas",
+      "databaseConnection": true,
+      "timestamp": "2023-01-01T00:00:00Z"
+    }
+    ```
+- **Códigos de error**: `400`, `404`, `429`, `500`
+
+---
+
+### `/TableRelation`
+
+#### `GET /TableRelation`
+Obtiene la relación de tablas.
+
+- **Método**: `GET`
+- **Descripción**: Recupera información de relaciones entre tablas.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idTableRelation": "TR123",
+      "tableRelation": "relación entre tablas"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/Ticket`
+
+#### `GET /Ticket`
+Obtiene una lista de tickets.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todos los tickets.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idTicket": 1,
+        "affair": "Asunto del ticket",
+        "dateCreated": "2023-01-01T00:00:00Z",
+        "dateAnswered": "2023-01-02T00:00:00Z",
+        "answeredBy": "Admin",
+        "scalpAdmin": false,
+        "personId": 2,
+        "personName": "Juan Pérez",
+        "personEmail": "juan@example.com",
+        "stateName": "Activo",
+        "stateId": 1,
+        "typeName": "Tipo de ticket",
+        "typeId": 1
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `POST /Ticket`
+Crea un nuevo ticket.
+
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "affair": "Asunto del ticket",
+      "personId": 1,
+      "email": "usuario@example.com",
+      "typeId": 2
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El ticket fue creado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Ticket/{id}`
+Obtiene los detalles de un ticket específico.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de un ticket específico por su `id`.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idTicket": 1,
+      "affair": "Asunto del ticket",
+      "dateCreated": "2023-01-01T00:00:00Z",
+      "dateAnswered": "2023-01-02T00:00:00Z",
+      "answeredBy": "Admin",
+      "scalpAdmin": false,
+      "personId": 2,
+      "personName": "Juan Pérez",
+      "personEmail": "juan@example.com",
+      "stateName": "Activo",
+      "stateId": 1,
+      "typeName": "Tipo de ticket",
+      "typeId": 1
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /Ticket/{id}`
+Actualiza un ticket específico.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "response": "Respuesta al ticket",
+      "answeredBy": "Admin",
+      "email": "usuario@example.com"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El ticket fue actualizado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Ticket/{id}`
+Elimina un ticket específico.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): El ticket fue eliminado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /Ticket/Scalp/{id}`
+Actualiza el estado de escalado de un ticket.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Permite actualizar el estado de escalado de un ticket para su manejo por un administrador.
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "scalpAdmin": true
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El estado de escalado fue actualizado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+---
+
+### `/Type`
+
+#### `GET /Type`
+Obtiene una lista de tipos.
+
+- **Método**: `GET`
+- **Descripción**: Recupera una lista de todos los tipos disponibles.
+- **Respuesta Exitosa** (`200`):
+    ```json
+    [
+      {
+        "idType": 1,
+        "nameType": "Tipo de Ejemplo",
+        "tableRelation": "relación_tabla"
+      }
+    ]
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `POST /Type`
+Crea un nuevo tipo.
+
+- **Método**: `POST`
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameType": "Nuevo Tipo",
+      "tableRelation": "relación_tabla"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El tipo fue creado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `GET /Type/{id}`
+Obtiene los detalles de un tipo específico.
+
+- **Método**: `GET`
+- **Parámetro**: `id` (int, requerido)
+- **Descripción**: Proporciona los detalles de un tipo específico por su `id`.
+-
+
+ **Respuesta Exitosa** (`200`):
+    ```json
+    {
+      "idType": 1,
+      "nameType": "Tipo de Ejemplo",
+      "tableRelation": "relación_tabla"
+    }
+    ```
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `PUT /Type/{id}`
+Actualiza un tipo específico.
+
+- **Método**: `PUT`
+- **Parámetro**: `id` (int, requerido)
+- **Cuerpo de la Solicitud**:
+    ```json
+    {
+      "nameType": "Tipo Actualizado",
+      "tableRelation": "nueva_relación_tabla"
+    }
+    ```
+- **Respuesta Exitosa** (`200`): El tipo fue actualizado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
+
+#### `DELETE /Type/{id}`
+Elimina un tipo específico.
+
+- **Método**: `DELETE`
+- **Parámetro**: `id` (int, requerido)
+- **Respuesta Exitosa** (`200`): El tipo fue eliminado exitosamente.
+- **Códigos de error**: `400`, `401`, `404`, `429`, `500`
