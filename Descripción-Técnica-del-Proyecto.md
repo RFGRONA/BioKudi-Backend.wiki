@@ -4,7 +4,7 @@ Este proyecto en .NET Core 8 y utilizando una base de datos en Postgresql se ha 
 
 - **Código Limpio y Principios SOLID**  
   Se han seguido las mejores prácticas de Clean Code y los principios SOLID para garantizar la mantenibilidad y escalabilidad del código. Se aplicaron patrones de diseño como **repositorios**, **servicios** y, principalmente, la **arquitectura cebolla** (onion architecture).  
-  _Espacio para incluir imagen de la arquitectura cebolla_  
+![Esquema Onion Architecture](https://i.ibb.co/0VSv051/OIP.jpg)
   > La arquitectura cebolla fue elegida para promover una estructura de código modular y desacoplada, lo cual permite mejorar la testabilidad y la flexibilidad del sistema frente a otras arquitecturas.
 
 - **Análisis Estático**  
