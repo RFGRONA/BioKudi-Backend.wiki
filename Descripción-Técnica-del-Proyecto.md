@@ -78,3 +78,23 @@ Este proyecto en .NET Core 8 y utilizando una base de datos en Postgresql se ha 
 - **Inyección de Dependencias**  
   El sistema implementa inyección de dependencias para mejorar la modularidad y permitir un desarrollo más ágil y estructurado.
 
+---
+
+## NuGet Packages Utilizados
+
+- **BCrypt.Net-Next** - Versión 4.0.3
+- **DnsClient** - Versión 1.8.0
+- **FluentValidation.AspNetCore** - Versión 11.3.0
+- **HtmlSanitizer** - Versión 8.1.870
+- **Microsoft.AspNetCore.Authentication.JwtBearer** - Versión 8.0.10
+- **Microsoft.AspNetCore.Mvc.NewtonsoftJson** - Versión 8.0.10
+- **Microsoft.EntityFrameworkCore** - Versión 8.0.10
+- **Microsoft.EntityFrameworkCore.Design** - Versión 8.0.10
+- **Microsoft.EntityFrameworkCore.Tools** - Versión 8.0.10
+- **Microsoft.Extensions.Caching.Memory** - Versión 8.0.1
+- **Npgsql.EntityFrameworkCore.PostgreSQL** - Versión 8.0.10
+- **NSwag.AspNetCore** - Versión 14.1.0
+- **NSwag.Core** - Versión 14.1.0
+- **Serilog.AspNetCore** - Versión 8.0.3
+- **Serilog.Sinks.Http** - Versión 9.0.0
+- **Swashbuckle.AspNetCore** - Versión 6.9.0
