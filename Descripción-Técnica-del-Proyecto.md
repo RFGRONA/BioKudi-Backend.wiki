@@ -1,4 +1,4 @@
-Este proyecto en .NET Core 8 y utilizando una base de datos en Postgresql se ha desarrollado con un enfoque en mantener un alto estándar de calidad de código, seguridad, rendimiento, monitorización y despliegue automatizado, aprovechando tecnologías y patrones de diseño. A continuación se detallan las principales características:
+Este proyecto utilizando el framework .NET Core 8 y una base de datos en Postgresql se ha desarrollado con un enfoque en mantener un alto estándar de calidad de código, seguridad, rendimiento, monitorización y despliegue automatizado, aprovechando tecnologías y patrones de diseño. A continuación se detallan las principales características:
 
 ## 1. Calidad del Código
 
@@ -70,6 +70,9 @@ Este proyecto en .NET Core 8 y utilizando una base de datos en Postgresql se ha 
 - **Integración Continua y Despliegue Continuo (CI/CD)**  
   Configurado un pipeline de **CI/CD** mediante **GitHub Actions** para automatizar la compilación, pruebas y despliegue en el hosting. Esto asegura despliegues consistentes y minimiza errores humanos.
 
+- **Swagger**
+  Se utilizó Swagger y Redoc para la generación automática de documentación sobre los endpoints del sistema para revisión y testeo.
+
 ## 6. Otras Características
 
 - **Manejo de Archivos en Base64**  
@@ -98,3 +101,32 @@ Este proyecto en .NET Core 8 y utilizando una base de datos en Postgresql se ha 
 - **Serilog.AspNetCore** - Versión 8.0.3
 - **Serilog.Sinks.Http** - Versión 9.0.0
 - **Swashbuckle.AspNetCore** - Versión 6.9.0
+
+---
+
+## Hardware y Software Utilizado para Desarrollo y Testeo
+
+### Hardware
+- **Sistema Operativo:** Windows 11 Home
+- **Procesador:** Intel Core i5-1035G1 – 1.2GHz
+- **Memoria RAM:** 16 GB
+- **Almacenamiento:** SSD 256 GB
+- **Conexión a Internet:** Banda ancha con al menos 10 Mbps de descarga y carga
+- **Tarjeta Gráfica:** Integrada Intel UHD Graphics 
+- **Resolución de Pantalla:** Mínimo 1024x600 píxeles
+
+### Software 
+- **Microsoft Visual Studio 2022:**  
+  Principal IDE para desarrollo en .NET.
+
+- **PostgreSQL:**  
+  Gestión y manipulación de la base de datos.
+
+- **pgAdmin:**  
+  Herramientas para administrar, configurar y supervisar bases de datos PostgreSQL.
+
+- **Visor de Archivos PDF:**  
+  Necesario para la visualización de documentos PDF.
+
+- **Navegador web**
+  Los navegadores web en los que se realizaron pruebas mediante Swagger fueron: Google Chrome, Microsoft Edge, Mozilla Firefox y Opera, todos en sus últimas versiones a noviembre del 2024-
